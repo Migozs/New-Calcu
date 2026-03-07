@@ -1,0 +1,368 @@
+/* --- 1. GENERAL BODY STYLES (PIXEL ART DARK MODE) --- */
+body {
+    margin: 0;
+    font-family: 'Noto Sans KR', Poppins, Arial, sans-serif;
+    
+    /* NIGHT MODE PIXEL BACKGROUND: Pixel.jpg (Night scene) */
+    background-image: url(Pixel.png); 
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    color: #F8F8F8; /* Soft white text */
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: background-image 0.5s ease-in-out, background-color 0.5s ease;
+}
+
+.header {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-weight: 500;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); 
+}
+
+.theme-toggle {
+    margin-top: 10px;
+    font-size: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.9;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); 
+}
+
+/* --- 2. THEME SWITCH STYLING (Unchanged) --- */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 22px;
+}
+
+.switch input { display: none; }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0;
+    right: 0; bottom: 0;
+    background-color: #7a7a7a; 
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #ffd54f; 
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+/* --- 3. RESPONSIVE CARD AND DISPLAY BOX STYLING --- */
+.display-box {
+    /* Pixel Border Fixes */
+    background: transparent; 
+    width: 90%; 
+    max-width: 400px; 
+    margin: 20px auto; 
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    
+    /* Fixed height adjusted for GWA and Honor text */
+    height: 110px; 
+    
+    display: flex;
+    flex-direction: column;
+    /* CHANGE 1: Align content to the right */
+    align-items: flex-end; 
+    justify-content: center; 
+    
+    /* NIGHT MODE GWA BORDER */
+    background-image: url(screenbordermorning.png); 
+    background-size: 100% 100%; 
+    background-position: center; 
+    background-repeat: no-repeat;
+}
+
+.display-box h2 {
+    margin: 0;
+    font-size: clamp(30px, 8vw, 42px); 
+    position: relative;
+    top: -5px; 
+    color: #1A1A1A; 
+    text-shadow: 1px 1px #F8F8F8;
+    /* CHANGE 2: Add padding to move text away from the right edge */
+    padding-right: 30px; 
+}
+
+/* Honor Status Styling */
+#honorStatus {
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1A1A1A; 
+    text-shadow: 1px 1px #F8F8F8;
+    position: relative;
+    top: -5px; 
+    /* CHANGE 3: Apply the same padding as h2 */
+    padding-right: 30px;
+}
+
+.card {
+    background: rgba(26, 32, 53, 0.95); 
+    width: 90%; 
+    max-width: 400px; 
+    margin: 20px auto; 
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); 
+}
+
+/* Dropdown Styling (Unchanged) */
+select {
+    flex: 1;
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 4px;
+    border: 1px solid rgba(58, 76, 98, 0.7);
+    background: rgba(13, 25, 43, 0.8); 
+    color: #F8F8F8;
+    outline: none;
+    margin-bottom: 20px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+select option {
+    background: #0D192B; 
+    color: white;
+    padding: 12px;
+    font-size: 14px;
+}
+
+/* --- ADD BUTTON PIXEL IMAGE STYLES (Final) --- */
+button#addBtn {
+    width: 100%;
+    height: 48px; 
+    padding: 0; 
+    
+    /* NIGHT MODE ADD BUTTON: buttonforaddnight.png (Grey) */
+    background-image: url(buttonforaddnight.png); 
+    background-color: transparent; 
+    background-size: 100% 100%; 
+    background-repeat: no-repeat;
+    
+    border: none;
+    border-radius: 0; 
+    font-size: 16px;
+    cursor: pointer;
+    color: #1A1A1A; 
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: none; 
+}
+
+button#addBtn:hover {
+    background-image: url(buttonforaddnight.png);
+    background-color: transparent; 
+    opacity: 0.9;
+}
+
+/* --- 4. SUBJECT LIST STYLING (Refined for fit) --- */
+.subject-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 15px 8px 15px; 
+    
+    background: transparent; 
+    border: none;
+    border-radius: 0;
+    
+    margin-top: 12px;
+    
+    /* NIGHT MODE LIST ITEM BACKGROUND (insertgwanight.png - White pill shape) */
+    background-image: url(insertgwanight.png);
+    background-size: 100% 100%; 
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    color: #1A1A1A; 
+}
+
+.subject-info {
+    display: flex;
+    gap: 30px; 
+    font-size: 16px;
+    font-weight: 500;
+    position: relative; 
+    left: 10px;
+}
+
+/* Delete Button: Uses image icon instead of text */
+.delete-btn {
+    background: none; 
+    color: transparent; 
+    border: none;
+    padding: 0;
+    width: 38px; 
+    height: 38px;
+    
+    /* NIGHT MODE DELETE ICON (deleteredfornightingwa.png - Red X) */
+    background-image: url(deleteredfornightingwa.png); 
+    background-size: contain; 
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    cursor: pointer;
+    box-shadow: none; 
+}
+
+.delete-btn:hover {
+    opacity: 0.8;
+}
+
+
+/* --- 5. LIGHT MODE (DAYTIME PIXEL ART) --- */
+.light {
+    /* LIGHT MODE PIXEL BACKGROUND: Lights.png (Day scene) */
+    background-image: url(Lights.png); 
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    color: #1A1A1A; 
+}
+
+/* Light Mode element colors (Unchanged) */
+.light .header h1,
+.light .theme-toggle {
+    color: #1A1A1A; 
+    text-shadow: none; 
+}
+
+.light .display-box {
+    background: transparent; 
+    color: #1A1A1A;
+    box-shadow: none;
+    /* CHANGE 1: Align content to the right */
+    align-items: flex-end;
+    
+    /* LIGHT MODE GWA BORDER */
+    background-image: url(screenborder.png); 
+    background-size: 100% 100%; 
+}
+
+.light .display-box h2 {
+    color: #F8F8F8; 
+    text-shadow: 1px 1px #1A1A1A;
+    /* CHANGE 2: Add padding to move text away from the right edge */
+    padding-right: 30px; 
+}
+
+/* Light Mode Honor Status Styling */
+.light #honorStatus {
+    color: #F8F8F8; 
+    text-shadow: 1px 1px #1A1A1A;
+    /* CHANGE 3: Apply the same padding as h2 */
+    padding-right: 30px;
+}
+
+
+.light .card {
+    background: rgba(255, 255, 255, 0.95); 
+    color: #1A1A1A;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.light select {
+    background: #F8F8F8;
+    color: #1A1A1A;
+    border: 1px solid #D0D0D0;
+}
+
+.light .subject-item {
+    background: transparent;
+    border: none;
+    
+    /* LIGHT MODE LIST ITEM BACKGROUND (insertgwamorning.png - Dark pill shape) */
+    background-image: url(insertgwamorning.png); 
+    background-size: 100% 100%; 
+    
+    color: #F8F8F8; 
+}
+
+/* LIGHT MODE ADD BUTTON PIXEL IMAGE STYLES (Final) */
+.light button#addBtn {
+    /* MORNING MODE ADD BUTTON: buttonforaddmorning.png (Gold/Yellow) */
+    background-image: url(buttonforaddmorning.png); 
+    background-color: transparent;
+    color: #1A1A1A; 
+}
+
+.light button#addBtn:hover {
+    background-image: url(buttonforaddmorning.png); 
+    background-color: transparent;
+    opacity: 0.9;
+}
+
+.light .delete-btn {
+    /* LIGHT MODE DELETE ICON (deletegreenformorninggwa.png - Green X) */
+    background-image: url(deletegreenformorninggwa.png); 
+}
+
+/* Fix for the slider color in light mode (Unchanged) */
+.light input:checked + .slider {
+    background-color: #333; 
+}
+
+.light input:checked + .slider:before {
+    background-color: #ffd54f; 
+}
+
+
+/* --- 6. MEDIA QUERY FOR SMALL SCREENS (Unchanged) --- */
+@media (max-width: 400px) {
+    .display-box {
+        padding: 20px;
+    }
+    .card {
+        padding: 15px;
+    }
+    .subject-item {
+        padding: 8px 10px;
+    }
+    .dropdown-row {
+        flex-direction: column;
+    }
+    select {
+        margin-bottom: 10px;
+    }
+}
